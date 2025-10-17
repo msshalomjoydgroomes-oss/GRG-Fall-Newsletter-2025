@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.4;
+            color: #3E2723;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE8CC 50%, #FFDDB3 100%);
+            height: 600px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .falling-leaves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 600px;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        
+        .leaf {
+            position: absolute;
+            top: -50px;
+            font-size: 40px;
+            opacity: 0.6;
+            animation: fall linear infinite;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(650px) rotate(360deg);
+            }
+        }
+        
+        .leaf:nth-child(1) { left: 5%; animation-duration: 15s; animation-delay: 0s; font-size: 45px; }
+        .leaf:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: 2s; font-size: 38px; }
+        .leaf:nth-child(3) { left: 25%; animation-duration: 12s; animation-delay: 4s; font-size: 42px; }
+        .leaf:nth-child(4) { left: 35%; animation-duration: 20s; animation-delay: 1s; font-size: 50px; }
+        .leaf:nth-child(5) { left: 45%; animation-duration: 16s; animation-delay: 3s; font-size: 40px; }
+        .leaf:nth-child(6) { left: 55%; animation-duration: 14s; animation-delay: 5s; font-size: 45px; }
+        .leaf:nth-child(7) { left: 65%; animation-duration: 19s; animation-delay: 2s; font-size: 43px; }
+        .leaf:nth-child(8) { left: 75%; animation-duration: 13s; animation-delay: 4s; font-size: 48px; }
+        .leaf:nth-child(9) { left: 85%; animation-duration: 17s; animation-delay: 1s; font-size: 41px; }
+        .leaf:nth-child(10) { left: 95%; animation-duration: 15s; animation-delay: 3s; font-size: 46px; }
+        
+        .container {
+            max-width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            position: relative;
+            z-index: 2;
+            padding-bottom: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #CD853F 100%);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🍂';
+            position: absolute;
+            font-size: 50px;
+            opacity: 0.1;
+            top: 5px;
+            left: 15px;
+        }
+        
+        .header::after {
+            content: '🍁';
+            position: absolute;
+            font-size: 50px;
+            opacity: 0.1;
+            bottom: 5px;
+            right: 15px;
+        }
+        
+        .header h1 {
+            color: #FFF8E7;
+            font-size: 2em;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header .subtitle {
+            color: #FFE0B2;
+            font-size: 1em;
+            font-style: italic;
+        }
+        
+        .content {
+            padding: 25px 20px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section h2 {
+            color: #8B4513;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #D2691E;
+        }
+        
+        .section h2::before {
+            content: '🍂';
+            margin-right: 8px;
+        }
+        
+        .section p {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .tips-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #FF8C42;
+            margin: 15px 0;
+        }
+        
+        .tips-box h3 {
+            color: #D84315;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .tips-box p {
+            color: #5D4037;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .property-card {
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #D2691E;
+        }
+        
+        .property-card h3 {
+            color: #8B4513;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        
+        .property-card h3 a {
+            color: #8B4513;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .property-card h3 a:hover {
+            color: #D84315;
+            text-decoration: underline;
+        }
+        
+        .property-price {
+            color: #D84315;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .property-details {
+            color: #5D4037;
+            font-size: 1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .property-description {
+            color: #4E342E;
+            line-height: 1.5;
+            font-size: 0.9em;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: #FFF8E7;
+        }
+        
+        .contact-section h2 {
+            color: #FFF8E7;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            border: none;
+        }
+        
+        .contact-section h2::before {
+            content: '🏡';
+            margin-right: 10px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-card h3 {
+            color: #FFE0B2;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .contact-card p {
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+        
+        .contact-card a {
+            color: #FFE0B2;
+            text-decoration: none;
+        }
+        
+        .office-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .office-info h3 {
+            color: #FFE0B2;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .cta-text {
+            font-size: 1em;
+            font-style: italic;
+            margin-top: 20px;
+            color: #FFE0B2;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-leaves">
+        <div class="leaf">🍂</div>
+        <div class="leaf">🍁</div>
+        <div class="leaf">🍂</div>
+        <div class="leaf">🍁</div>
+        <div class="leaf">🍃</div>
+        <div class="leaf">🍂</div>
+        <div class="leaf">🍁</div>
+        <div class="leaf">🍃</div>
+        <div class="leaf">🍂</div>
+        <div class="leaf">🍁</div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Fall in Love with Your Next Home</h1>
+            <p class="subtitle">Discover the Magic of Autumn Real Estate</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <p>As the leaves begin their stunning transformation and the air takes on that unmistakable autumn crispness, there's something magical about the fall real estate market. At Groomes Realty Group, we believe this season offers the perfect blend of opportunity and comfort for homebuyers and sellers alike.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Why Fall is the Perfect Time to Buy</h2>
+                <p>While spring traditionally gets all the attention in real estate, savvy buyers know that fall offers unique advantages. Sellers who list their homes in autumn are often more motivated, having remained on the market through the busy summer months. This can translate to better negotiating opportunities and more favorable terms for buyers.</p>
+                <p>The cooler weather also makes house hunting more enjoyable—no more sweltering summer showings! Plus, you'll get to see how a home truly performs during the season when heating systems matter most. That cozy fireplace isn't just a decorative feature anymore; it's a preview of those snug winter evenings ahead.</p>
+            </div>
+            
+            <div class="section">
+                <h2>Creating Cozy Fall Curb Appeal</h2>
+                <p>For our sellers, fall presents a golden opportunity to showcase your home's warmth and charm. Here are some simple staging tips to make your property irresistible this season:</p>
+                
+                <div class="tips-box">
+                    <h3>🍁 Embrace Autumn Colors</h3>
+                    <p>Add seasonal touches with potted mums, ornamental kale, or a tasteful arrangement of pumpkins and gourds near the entrance. Keep it elegant—less is more.</p>
+                </div>
+                
+                <div class="tips-box">
+                    <h3>💡 Light It Up</h3>
+                    <p>As days grow shorter, outdoor lighting becomes crucial. Ensure pathways are well-lit and consider adding warm-toned bulbs to create an inviting glow for evening showings.</p>
+                </div>
+                
+                <div class="tips-box">
+                    <h3>🏠 Cozy Interior Staging</h3>
+                    <p>Inside, think layers and textures. A soft throw blanket draped over the sofa, plush area rugs, and warm lighting can transform your space into a buyer's dream retreat. The scent of cinnamon or apple spice (subtle, never overpowering) can evoke those irresistible fall feelings.</p>
+                </div>
+                
+                <div class="tips-box">
+                    <h3>🍂 Maintain the Yard</h3>
+                    <p>Keep gutters clean, rake those beautiful fallen leaves, and trim any overgrown branches. A well-maintained exterior signals to buyers that the home has been cared for.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Featured Homes: Your Perfect Fall Haven Awaits</h2>
+                <p>We're excited to showcase three exceptional properties that exemplify comfort, convenience, and value:</p>
+                
+                <div class="property-card">
+                    <h3><a href="https://thegroomesrealtygroup.kw.com/property/31-York-Dr-3A-3A-Edison-Twp-NJ-08817/2036259610028008" target="_blank">31 York Drive, Unit 3A - Edison Township</a></h3>
+                    <div class="property-price">$163,500</div>
+                    <div class="property-details">1 Bed | 1 Bath</div>
+                    <p class="property-description">Welcome home to this commuter's delight! This beautifully maintained unit is perfectly positioned near everything you need—public transportation, major highways, shopping, dining, Rutgers University, and Middlesex College. Enjoy the convenience of urban living while coming home to a quiet, welcoming community. Ideal for first-time buyers, downsizers, or savvy investors.</p>
+                </div>
+                
+                <div class="property-card">
+                    <h3><a href="https://thegroomesrealtygroup.kw.com/property/30-Whittier-Ave-Franklin-Twp-NJ-08873/2038289811548264" target="_blank">30 Whittier Avenue - Franklin Township</a></h3>
+                    <div class="property-price">$599,000</div>
+                    <div class="property-details">4 Beds | 3 Baths | 0.18 Acres</div>
+                    <p class="property-description">Located in the desirable Twin Pines Manor neighborhood, this spacious home offers room to grow and entertain. Franklin Township consistently ranks among New Jersey's best places to live, offering excellent schools, low taxes, and abundant recreational opportunities. With fall festivals and community events just around the corner, you'll love being part of this vibrant township.</p>
+                </div>
+                
+                <div class="property-card">
+                    <h3><a href="https://thegroomesrealtygroup.kw.com/property/88-Fox-Road-4B-Edison-Twp-NJ-08817/2039334829110478" target="_blank">88 Fox Road, Unit 4B - Edison Township</a></h3>
+                    <div class="property-price">$135,000</div>
+                    <div class="property-details">1 Bed | 1 Bath</div>
+                    <p class="property-description">Another fantastic opportunity in the sought-after Riverview community! This co-op apartment offers an affordable entry into homeownership with easy access to major roadways, NJ Transit trains to NYC, shopping centers, and local universities. Perfect for those seeking a low-maintenance lifestyle without sacrificing location.</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Your Trusted Real Estate Partners</h2>
+                <p>Whether you're ready to find your cozy fall haven or considering listing your home to take advantage of the motivated buyer market, Donna and Keith Groomes are here to guide you through every step of the journey.</p>
+                <p>With deep roots in the Somerset and Middlesex County communities, we combine local expertise with the resources of Keller Williams Greater Brunswick to deliver exceptional results. Our commitment is simple: to make your real estate experience as smooth and successful as possible.</p>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2>Ready to Fall in Love with Your Next Home?</h2>
+            <p style="font-size: 1.1em; margin-bottom: 15px;">Contact Us Today!</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Donna Groomes</h3>
+                    <p>REALTOR®</p>
+                    <p>📞 <a href="tel:7326486136">(732) 648-6136</a></p>
+                    <p>✉️ <a href="mailto:dmgroomes@outlook.com">dmgroomes@outlook.com</a></p>
+                </div>
+                
+                <div class="contact-card">
+                    <h3>Keith Groomes</h3>
+                    <p>REALTOR®</p>
+                    <p>📞 <a href="tel:7327995253">(732) 799-5253</a></p>
+                    <p>✉️ <a href="mailto:kgroomes@kw.com">kgroomes@kw.com</a></p>
+                </div>
+            </div>
+            
+            <div class="office-info">
+                <h3>Keller Williams Greater Brunswick</h3>
+                <p>220 Davidson Ave, Somerset, NJ 08873</p>
+            </div>
+            
+            <p class="cta-text">This fall, let us help you find not just a house, but a home where you'll create warm memories for years to come. Reach out today to schedule a private showing or receive a complimentary home evaluation.</p>
+        </div>
+    </div>
+</body>
+</html>
